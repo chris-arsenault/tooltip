@@ -24,3 +24,79 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Demo page styles */
+.demo-main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  font-family: system-ui, sans-serif;
+}
+
+.demo-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.demo-subtitle {
+  color: #555;
+  margin-bottom: 48px;
+}
+
+.demo-section {
+  margin-bottom: 48px;
+}
+
+.demo-section__title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 8px;
+}
+
+.demo-section__body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+}
+
+.demo-link {
+  text-decoration: underline dotted;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+}
+
+.demo-dark-bg {
+  background: #1a1a1a;
+  padding: 24px 32px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.demo-light-text {
+  color: #fff;
+}
+
+.demo-dialog-text {
+  margin: 0 0 8px;
+}
+
+.demo-active {
+  outline: 2px solid #0071bc;
+  outline-offset: 4px;
+  border-radius: 4px;
+}

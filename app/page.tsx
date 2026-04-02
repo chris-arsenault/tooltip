@@ -1,65 +1,150 @@
-import Image from "next/image";
+"use client";
+
+import { useCallback } from "react";
+import { Tooltip, TooltipIcon } from "../components/Tooltip";
+
+function Section({ title, children }: Readonly<{ title: string; children: React.ReactNode }>) {
+  return (
+    <section className="demo-section">
+      <h2 className="demo-section__title">{title}</h2>
+      <div className="demo-section__body">{children}</div>
+    </section>
+  );
+}
+
+function PlacementDemo() {
+  return (
+    <Section title="Placements">
+      <div className="demo-row">
+        {(["top", "bottom", "left", "right"] as const).map((p) => (
+          <Tooltip key={p} title={`Placed on ${p}`} placement={p}>
+            <span className="demo-link">{p}</span>
+          </Tooltip>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function DialogDemo() {
+  return (
+    <Section title="Dialog mode (click to open, focus-trapped)">
+      <Tooltip
+        dialog
+        showCloseButton
+        title={
+          <div>
+            <p className="demo-dialog-text">
+              This is a dialog tooltip. It traps focus and has a close button.
+            </p>
+            <button type="button" className="demo-link">
+              Interactive button inside
+            </button>
+          </div>
+        }
+      >
+        Click me
+      </Tooltip>
+    </Section>
+  );
+}
+
+function InversedDemo() {
+  return (
+    <Section title="Inversed (dark trigger)">
+      <div className="demo-dark-bg">
+        <Tooltip title="Inversed tooltip content" inversed>
+          <span className="demo-light-text">Hover (inversed)</span>
+        </Tooltip>
+      </div>
+    </Section>
+  );
+}
+
+function CallbackDemo() {
+  const handleOpen = useCallback(() => console.log("tooltip opened"), []);
+  const handleClose = useCallback(() => console.log("tooltip closed"), []);
+  return (
+    <Section title="onOpen / onClose callbacks">
+      <Tooltip title="Check the console" onOpen={handleOpen} onClose={handleClose}>
+        Open console &amp; hover
+      </Tooltip>
+    </Section>
+  );
+}
+
+const LARGE_OFFSET: [number, number] = [0, 20];
+
+function OffsetDemo() {
+  return (
+    <Section title="Custom offset">
+      <Tooltip title="20px away from trigger" offset={LARGE_OFFSET}>
+        Large offset
+      </Tooltip>
+    </Section>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="demo-main">
+      <h1 className="demo-title">Tooltip Demo</h1>
+      <p className="demo-subtitle">
+        React 19 / Next.js 16 compatible drop-in replacement for <code>@cmsgov/design-system</code>{" "}
+        Tooltip.
+      </p>
+
+      <Section title="Basic tooltip (hover/focus)">
+        <Tooltip title="This is a basic tooltip">Hover me</Tooltip>
+      </Section>
+
+      <PlacementDemo />
+
+      <Section title="With TooltipIcon trigger">
+        <Tooltip title="Helpful contextual information">
+          <TooltipIcon />
+        </Tooltip>
+      </Section>
+
+      <Section title="Custom maxWidth">
+        <Tooltip
+          title="This tooltip has a wider max-width so it can display longer content."
+          maxWidth="450px"
+        >
+          Wider tooltip
+        </Tooltip>
+      </Section>
+
+      <DialogDemo />
+
+      <Section title="Dialog with heading">
+        <Tooltip
+          dialog
+          showCloseButton
+          contentHeading={<strong>Heading</strong>}
+          title="Dialog tooltip content with a heading row."
+        >
+          Click for dialog with heading
+        </Tooltip>
+      </Section>
+
+      <InversedDemo />
+
+      <Section title="Link trigger (component='a')">
+        <Tooltip component="a" href="#link" title="Tooltip on a link element">
+          Link trigger
+        </Tooltip>
+      </Section>
+
+      <OffsetDemo />
+
+      <CallbackDemo />
+
+      <Section title="Active className">
+        <Tooltip title="Trigger has active styles" activeClassName="demo-active">
+          Hover to see active class
+        </Tooltip>
+      </Section>
+    </main>
   );
 }

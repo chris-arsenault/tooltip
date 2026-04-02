@@ -1,0 +1,234 @@
+/* ==========================================================================
+   Tooltip – standalone CSS (drop-in replacement for CMS design-system)
+   ==========================================================================
+   Class names intentionally match the ds-c-tooltip* namespace so existing
+   markup and component code works without changes.
+   ========================================================================== */
+
+/* ---------- Design tokens (override these in your app) ---------- */
+:root {
+  --tooltip__background-color: #1a1a1a;
+  --tooltip__color: #fff;
+  --tooltip__border-color: #1a1a1a;
+  --tooltip__border-width: 1px;
+  --tooltip__box-shadow-color: rgba(0, 0, 0, 0.15);
+  --tooltip-trigger__color: #0071bc;
+  --tooltip-radius: 4px;
+
+  /* Inversed variant */
+  --tooltip-inverse__background-color: #fff;
+  --tooltip-inverse__color: #1a1a1a;
+  --tooltip-inverse__border-color: #d6d7d9;
+  --tooltip-inverse__box-shadow-color: rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- Container ---------- */
+.ds-c-tooltip__container {
+  display: inline;
+  position: relative;
+}
+
+/* ---------- Trigger ---------- */
+.ds-c-tooltip__trigger {
+  display: inline;
+  font-weight: normal;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
+}
+
+.ds-c-tooltip__trigger:focus-visible {
+  outline: 2px solid #0071bc;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.ds-c-tooltip__trigger--inverse {
+  color: #fff;
+}
+
+/* Trigger sub-variants (icon / link) – keep for compat */
+.ds-c-tooltip__trigger-icon {
+  background: none;
+  border: 0;
+  padding: 4px;
+}
+
+.ds-c-tooltip__trigger-icon:focus-visible {
+  outline: 2px solid #0071bc;
+  outline-offset: 2px;
+}
+
+.ds-c-tooltip__trigger-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--tooltip-trigger__color);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-position: under;
+}
+
+/* ---------- Tooltip body ---------- */
+.ds-c-tooltip {
+  background: var(--tooltip__background-color);
+  border-color: var(--tooltip__border-color);
+  border-radius: var(--tooltip-radius);
+  border-style: solid;
+  border-width: var(--tooltip__border-width);
+  pointer-events: auto;
+}
+
+.ds-c-tooltip--inverse {
+  background: var(--tooltip-inverse__background-color);
+  border-color: var(--tooltip-inverse__border-color);
+  color: var(--tooltip-inverse__color);
+}
+
+.ds-c-tooltip--inverse .ds-c-tooltip__arrow {
+  background: var(--tooltip-inverse__background-color);
+}
+
+.ds-c-tooltip--inverse .ds-c-tooltip__content {
+  color: var(--tooltip-inverse__color);
+  box-shadow: 0 0 17px var(--tooltip-inverse__box-shadow-color);
+}
+
+/* ---------- Arrow ---------- */
+.ds-c-tooltip__arrow {
+  background: var(--tooltip__background-color);
+  box-sizing: content-box;
+  height: 8px;
+  width: 8px;
+  pointer-events: none;
+  position: absolute;
+  transform: rotate(45deg);
+}
+
+/* Arrow borders per placement */
+.ds-c-tooltip[data-placement^='top'] .ds-c-tooltip__arrow {
+  border-bottom: var(--tooltip__border-width) solid var(--tooltip__border-color);
+  border-right: var(--tooltip__border-width) solid var(--tooltip__border-color);
+}
+
+.ds-c-tooltip[data-placement^='bottom'] .ds-c-tooltip__arrow {
+  border-top: var(--tooltip__border-width) solid var(--tooltip__border-color);
+  border-left: var(--tooltip__border-width) solid var(--tooltip__border-color);
+}
+
+.ds-c-tooltip[data-placement^='left'] .ds-c-tooltip__arrow {
+  border-top: var(--tooltip__border-width) solid var(--tooltip__border-color);
+  border-right: var(--tooltip__border-width) solid var(--tooltip__border-color);
+}
+
+.ds-c-tooltip[data-placement^='right'] .ds-c-tooltip__arrow {
+  border-bottom: var(--tooltip__border-width) solid var(--tooltip__border-color);
+  border-left: var(--tooltip__border-width) solid var(--tooltip__border-color);
+}
+
+/* Inversed arrow borders */
+.ds-c-tooltip--inverse[data-placement^='top'] .ds-c-tooltip__arrow {
+  border-bottom: var(--tooltip__border-width) solid var(--tooltip-inverse__border-color);
+  border-right: var(--tooltip__border-width) solid var(--tooltip-inverse__border-color);
+}
+
+.ds-c-tooltip--inverse[data-placement^='bottom'] .ds-c-tooltip__arrow {
+  border-top: var(--tooltip__border-width) solid var(--tooltip-inverse__border-color);
+  border-left: var(--tooltip__border-width) solid var(--tooltip-inverse__border-color);
+}
+
+.ds-c-tooltip--inverse[data-placement^='left'] .ds-c-tooltip__arrow {
+  border-top: var(--tooltip__border-width) solid var(--tooltip-inverse__border-color);
+  border-right: var(--tooltip__border-width) solid var(--tooltip-inverse__border-color);
+}
+
+.ds-c-tooltip--inverse[data-placement^='right'] .ds-c-tooltip__arrow {
+  border-bottom: var(--tooltip__border-width) solid var(--tooltip-inverse__border-color);
+  border-left: var(--tooltip__border-width) solid var(--tooltip-inverse__border-color);
+}
+
+/* ---------- Content ---------- */
+.ds-c-tooltip__content {
+  border-radius: var(--tooltip-radius);
+  box-shadow: 0 0 17px var(--tooltip__box-shadow-color);
+  color: var(--tooltip__color);
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.ds-c-tooltip__content > *:first-child {
+  margin-top: 0;
+}
+
+.ds-c-tooltip__content > *:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Header (with close button / heading) ---------- */
+.ds-c-tooltip__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.ds-c-tooltip__header--right {
+  justify-content: flex-end;
+}
+
+/* ---------- Close button ---------- */
+.ds-c-tooltip__close-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 2px;
+  margin: -2px -2px -2px 8px;
+  cursor: pointer;
+  color: inherit;
+  border-radius: 2px;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.ds-c-tooltip__close-button:focus-visible {
+  outline: 2px solid #0071bc;
+  outline-offset: 1px;
+}
+
+.ds-c-tooltip__close-button:hover {
+  opacity: 0.8;
+}
+
+/* ---------- Interactive border (hover guard) ---------- */
+.ds-c-tooltip__interactive-border {
+  box-sizing: content-box;
+  height: 100%;
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+  pointer-events: auto;
+}
+
+/* ---------- TooltipIcon ---------- */
+.ds-c-tooltip-icon__container {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.ds-c-tooltip-icon {
+  color: var(--tooltip-trigger__color);
+  cursor: pointer;
+}
+
+.ds-c-tooltip-icon--inverse {
+  color: #fff;
+}
